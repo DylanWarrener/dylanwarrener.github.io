@@ -1,37 +1,29 @@
-# Setup
+# Dylan Warrener Portfolio
 
-To execute this project, open a terminal at project root and run the following commands in order:
+A minimal foundation for Dylan Warrener's software engineering portfolio.
 
-1. `npm i`
-2. `build:dev`
+## Technology stack
 
-# Commands
+- Next.js App Router and React
+- TypeScript
+- Tailwind CSS
+- ESLint
 
-## For Formatting
+## Prerequisites
 
-The following commands can be executed in a terminal directed at the project root, for raising formatting issues in files, across the repo:
+Node.js 22.13 or later and npm.
 
-- `npm run format` - Formats the files. Does update files.
-- `npm run format:check` - Checks for formatting issues. Does not update files.
+## Getting started
 
-## For TypeScript
+Install dependencies with `npm install`, then start the local development server with `npm run dev`. Visit http://localhost:3000.
 
-The following commands can be executed in a terminal directed at the project root, for raising TypeScript issues in files, across the repo:
+## Validation
 
-- `npm run lint` - Formats the files. Does update files.
-- `npm run lint:check` - Checks for TypeScript issues. Does not update files.
+- Lint: `npm run lint`
+- Type-check: `npm run typecheck`
+- Formatting: `npm run format:check`
+- Production build: `npm run build`
 
-## For Building Development Site Locally
+## Static export
 
-The following commands can be executed in a terminal directed at the project root, for building the project (do so in order):
-
-- `npm i` - Installs the project dependencies.
-- `npm run build:dev` - Builds the project locally. Checks for issues, but does not fix files.
-- `npm run fix:then:build:dev` - Fixes formatting and type issues before building locally.
-
-## For Building Production Site Locally
-
-The following commands can be executed in a terminal directed at the project root, for building the project (do so in order):
-
-- `npm i` - Installs the project dependencies.
-- `npm run build:prod` - Builds the project locally.
+The production build generates a static site in `out/`, including `out/index.html`. It can be hosted on GitHub Pages without a Node.js server. Deployment is not configured in this foundation.

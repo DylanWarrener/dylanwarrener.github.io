@@ -1,9 +1,4 @@
-.github/
-.nuxt/
-.output/
+.next/
+out/
 node_modules/
-docs/
-dist/
-nitro.json
-src/public/
-.vscode/chrome-debug-profile
+package-lock.json
