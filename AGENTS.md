@@ -22,25 +22,21 @@ Primary goals:
 - Maintain a premium, production-quality experience.
 - Prioritise quality over quantity.
 
-The Hero section is considered the visual source of truth for the entire website.
-
-Every new section should feel like it belongs to the existing design system.
-
 ---
 
 # Technology Stack
 
-- Nuxt 3
-- Vue 3
-- TypeScript
-- Vuetify 3
-- Pinia
+- Next.js with the App Router
+- React
+- TypeScript in strict mode
 - Tailwind CSS
-- SCSS
+- ESLint and Prettier
+- npm
+- GitHub Actions and GitHub Pages
 
-Always use the existing project stack.
+Use the versions in `package.json` and `package-lock.json` as the source of truth.
 
-Do not introduce new frameworks or packages unless explicitly approved.
+Prefer stable, supported dependencies and deterministic npm lockfile installation. Avoid unnecessary packages. Significant new dependencies and experimental dependencies require explicit approval.
 
 ---
 
@@ -62,37 +58,31 @@ Follow these principles:
 
 # File Structure
 
-Follow the existing feature-first project structure.
+Use a feature-first, vertical-slice modular monolith, organised around business capabilities. Keep App Router pages and layouts focused on routing and composition, and keep feature-specific logic within its owning feature.
 
-Keep related files together.
+Introduce shared functionality only for genuine reuse. Use explicit module boundaries, avoid circular dependencies and unnecessary abstractions, and keep related files together.
 
-Create reusable components only where they are genuinely shared.
+Prefer React Server Components where appropriate. Use Client Components when browser APIs, state or interactivity require them. Maintain static-generation and GitHub Pages compatibility.
 
 Do not reorganise the repository without approval.
 
 ---
 
-# Design System
+# Static Hosting
 
-The Hero section is the design source of truth.
+Maintain Next.js static export compatibility. Do not introduce runtime server actions, runtime API endpoints, request-time server-side rendering, incremental static regeneration or server-side session management. External services and infrastructure require explicit approval.
 
-New sections must inherit:
+---
 
-- colour palette
-- typography
-- spacing
-- gutters
-- border radius
-- shadows
-- borders
-- icon treatment
-- chip styling
-- card styling
-- CTA styling
+# TypeScript and Code Quality
 
-Do not introduce a different visual language.
+Maintain strict TypeScript. Avoid `any` unless explicitly justified and prefer `unknown` for untrusted values. Use descriptive names and explicit module boundaries. Prefer explicit return types for exported functions and non-trivial business logic. Use interfaces for extendable object-shaped contracts where appropriate, and type aliases for unions, intersections and utility-derived types. Avoid unnecessary duplication.
 
-Maintain visual consistency throughout the website.
+---
+
+# Design Guidance
+
+There is no approved implemented design system yet. Keep the foundation intentionally minimal, use semantic HTML, and maintain accessibility and responsive behaviour. Do not introduce speculative branding, design tokens or visual components, or treat temporary foundation styling as the permanent design standard. A comprehensive design system will be introduced separately.
 
 ---
 
@@ -195,6 +185,12 @@ npm run lint:check
 
 npm run typecheck
 
+npm run build
+
+Verify that `out/` exists and `out/index.html` is non-empty.
+
+All applicable mandatory checks must pass before implementation is complete. Additional testing and quality infrastructure will be introduced separately.
+
 Only format files changed for the current task.
 
 Do not reformat unrelated files.
@@ -217,29 +213,15 @@ Follow the principle of least privilege.
 
 # Git Workflow
 
-Always begin work from the latest development branch.
+Normally create temporary branches from the latest `development` branch. Production hotfixes start from `production` and are subsequently integrated back into `development`.
 
-Create a feature branch using:
+Supported temporary branch prefixes are `feature/`, `fix/`, `hotfix/`, `refactor/`, `docs/`, `content/` and `chore/`.
 
-feature/<task-name>
-
-Examples:
-
-feature/credibility-section
-
-feature/featured-projects
-
-feature/how-i-work
-
-Never commit directly to:
-
-- development
-- testing
-- production
+Do not commit directly to or force push `development` or `production`.
 
 Do not merge branches.
 
-Do not delete branches.
+Temporary branches should be removed after successful integration, subject to user approval.
 
 Wait for user approval before:
 
@@ -252,22 +234,11 @@ Wait for user approval before:
 
 # Branch Strategy
 
-development
+The intended permanent branches are `development` for integration and validation, and `production` for approved releases.
 
-- Active development.
-- Receives completed feature branches.
+Integrate changes into `development` through pull requests. Deliver production releases through pull requests targeting `production`, with human approval. Mandatory CI checks must pass before merging.
 
-testing
-
-- Production-like environment.
-- Used for full QA and validation.
-
-production
-
-- Public website.
-- Must always remain production-ready.
-
-Feature branches should always target development.
+These are intended governance requirements; GitHub rules must be configured separately to enforce them. The existing `testing` branch awaits retirement after the replacement CI workflow has been successfully verified on GitHub.
 
 ---
 
@@ -336,3 +307,15 @@ Stop and ask.
 Never silently change project architecture.
 
 Always preserve consistency with the existing codebase.
+
+Keep engineering instructions accurate and consistent with the implemented application. Do not describe planned functionality as implemented. Product specifications, comprehensive design and further architectural documentation belong to dedicated tasks.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

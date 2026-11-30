@@ -1,29 +1,20 @@
-name: CI on Testing
+name: Continuous Integration
 
 on:
-  push:
-    branches: [testing]
   pull_request:
-    branches: [testing]
+    branches: [development, production]
+  push:
+    branches: [development]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    env:
-      NUXT_APP_BASE_URL: /
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22.13'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build site (static)
-        run: npm run build:prod
+  validation:
+    name: Validation
+    uses: ./.github/workflows/reusable-validation.yml
